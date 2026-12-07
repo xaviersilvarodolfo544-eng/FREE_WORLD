@@ -1,0 +1,52 @@
+
+using UnityEngine;
+using System.Collections.Generic;
+
+[System.Serializable]
+public class Mission
+{
+    public string missionName;
+    public string description;
+    public int requiredObjectives;
+    public int completedObjectives;
+    public bool completed;
+}
+
+public class MissionSystem : MonoBehaviour
+{
+    public List<Mission> missions = new List<Mission>();
+
+    public void AddMission(string name, string description, int objectives)
+    {
+        Mission mission = new Mission();
+
+        mission.missionName = name;
+        mission.description = description;
+        mission.requiredObjectives = objectives;
+        mission.completedObjectives = 0;
+        mission.completed = false;
+
+        missions.Add(mission);
+
+        Debug.Log("Nova missão: " + name);
+    }
+
+    public void CompleteObjective(int missionIndex)
+    {
+        if (missionIndex < 0 || missionIndex >= missions.Count)
+            return;
+
+        Mission mission = missions[missionIndex];
+
+        if (mission.completed)
+            return;
+
+        mission.completedObjectives++;
+
+        if (mission.completedObjectives >= mission.requiredObjectives)
+        {
+            mission.completed = true;
+            Debug.Log("Missão concluída: " + mission.missionName);
+        }
+    }
+}
