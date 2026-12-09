@@ -1,0 +1,24 @@
+using UnityEngine;
+using System.Collections.Generic;
+
+public class InventorySystem : MonoBehaviour
+{
+    public List<string> items = new List<string>();
+
+    public void AddItem(string item)
+    {
+        items.Add(item);
+        Debug.Log(item + " adicionado ao inventário!");
+    }
+
+    public void RemoveItem(string item)
+    {
+        items.Remove(item);
+        Debug.Log(item + " removido do inventário!");
+    }
+
+    public bool HasItem(string item)
+    {
+        return items.Contains(item);
+    }
+}
